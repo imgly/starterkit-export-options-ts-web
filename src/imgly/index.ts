@@ -136,5 +136,5 @@ export async function initExportOptionsEditor(cesdk: CreativeEditorSDK) {
   ]);
 
   // open panel
-  cesdk.ui.openPanel('//ly.img.panel/export');
+  cesdk.panels.open('//ly.img.panel/export');
 }

@@ -249,10 +249,7 @@ const createDescription = (
   );
 
 type ExportMimeType =
-  | 'application/pdf'
-  | 'application/octet-stream'
-  | ImageMimeType
-  | undefined;
+  'application/pdf' | 'application/octet-stream' | ImageMimeType | undefined;
 
 /**
  * Render the design with the specified options.
@@ -389,10 +386,12 @@ export function setupExportDesignPanel(cesdk: CreativeEditorSDK): void {
         variant: 'regular',
         label: 'common.export',
         onClick: () => {
-          if (cesdk.ui.isPanelOpen('//ly.img.panel/export')) {
-            cesdk.ui.closePanel('//ly.img.panel/export');
+          if (
+            cesdk.panels.getState('//ly.img.panel/export').status !== 'closed'
+          ) {
+            cesdk.panels.close('//ly.img.panel/export');
           } else {
-            cesdk.ui.openPanel('//ly.img.panel/export');
+            cesdk.panels.open('//ly.img.panel/export');
           }
         }
       });
@@ -594,10 +593,11 @@ export function setupExportDesignPanel(cesdk: CreativeEditorSDK): void {
   );
 
   // Set panel position
-  cesdk.ui.setPanelPosition(
-    '//ly.img.panel/export',
-    'right' as 'left' | 'right'
-  );
+  cesdk.panels.configure('//ly.img.panel/export', {
+    // A function picks the slot per layout; 'compact' is a phone-sized editor
+    slot: ({ layout }) =>
+      layout === 'compact' ? 'ly.img.panels.bottom' : 'ly.img.panels.end'
+  });
 
   // Insert to navigation bar
   cesdk.ui.insertOrderComponent(
