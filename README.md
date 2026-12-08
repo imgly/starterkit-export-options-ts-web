@@ -28,7 +28,7 @@ npm install
 CE.SDK requires engine assets (fonts, icons, UI elements) served from your `public/` directory.
 
 ```bash
-curl -O https://cdn.img.ly/packages/imgly/cesdk-js/1.87.0/imgly-assets.zip
+curl -O https://cdn.img.ly/packages/imgly/cesdk-js/1.88.0/imgly-assets.zip
 unzip imgly-assets.zip -d public/
 rm imgly-assets.zip
 ```
@@ -62,7 +62,7 @@ cesdk.ui.registerComponent(
   ({ builder }) => {
     builder.Button('export-design-button', {
       label: 'Export',
-      onClick: () => cesdk.ui.openPanel('//ly.img.panel/export')
+      onClick: () => cesdk.panels.open('//ly.img.panel/export')
     });
   }
 );
